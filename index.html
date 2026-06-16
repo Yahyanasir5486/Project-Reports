@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrability Solutions — Project Status Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+.ir-report{
+  --ink:#18212F; --slate:#4D5868; --muted:#8D96A3;
+  --line:#E2E5EA; --line-soft:#EDEFF2;
+  --surface:#FFFFFF; --surface-alt:#F7F8FA;
+  --navy:#0E2A47; --navy-deep:#081B30;
+  --copper:#B6742E; --copper-deep:#8F5A22; --copper-tint:#F4E6D3;
+  --red:#B8392E; --red-tint:#FBEAE7;
+  --green:#2E7350; --green-tint:#E7F3EC;
+  --amber:#A87412; --amber-tint:#FBF0DC;
+  --blue:#2C5C99; --blue-tint:#E7EFFA;
+  --purple:#6C56A6; --purple-tint:#EFEAF7;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  color:var(--ink); background:var(--surface);
+  font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
+  max-width:1080px; margin:0 auto;
+}
+.ir-report *{box-sizing:border-box}
+
+/* top accent + masthead */
+.ir-topbar{height:4px;background:linear-gradient(90deg,var(--copper),var(--copper-deep))}
+.ir-masthead{background:var(--navy);color:#fff;padding:1.75rem 2rem 1.5rem}
+.ir-masthead-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.1rem}
+.ir-brand{display:flex;align-items:center;gap:12px}
+.ir-mark{width:38px;height:38px;border:1px solid rgba(255,255,255,0.35);border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:0.02em;color:var(--copper-tint);flex-shrink:0}
+.ir-co-name{font-size:13px;font-weight:600;letter-spacing:0.02em}
+.ir-co-sub{font-size:10.5px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.08em;margin-top:1px}
+.ir-meta{text-align:right}
+.ir-conf{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--copper-tint);border:1px solid rgba(255,255,255,0.3);padding:3px 9px;border-radius:2px}
+.ir-date{font-size:11px;color:rgba(255,255,255,0.65);margin-top:6px}
+.ir-title{font-size:26px;font-weight:700;letter-spacing:-0.01em;margin-bottom:5px}
+.ir-subtitle{font-size:12.5px;color:rgba(255,255,255,0.68)}
+
+/* KPI strip */
+.ir-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.ir-kpi{background:var(--surface);padding:1.1rem 1.25rem;border-left:3px solid var(--ink);position:relative}
+.ir-kpi.kpi-red{border-left-color:var(--red)}
+.ir-kpi.kpi-green{border-left-color:var(--green)}
+.ir-kpi.kpi-amber{border-left-color:var(--amber)}
+.ir-kpi-label{font-size:10.5px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ir-kpi-value{font-size:25px;font-weight:700;line-height:1}
+.ir-kpi-sub{font-size:11px;color:var(--slate);margin-top:6px}
+
+/* sections */
+.ir-section{padding:1.6rem 2rem;border-bottom:1px solid var(--line)}
+.ir-eyebrow{display:flex;align-items:baseline;gap:10px;margin-bottom:1rem}
+.ir-eyebrow-num{font-size:11px;font-weight:700;color:var(--copper-deep);letter-spacing:0.04em}
+.ir-eyebrow-text{font-size:11.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.ir-eyebrow-rule{flex:1;height:1px;background:var(--line)}
+
+/* gantt */
+.ir-months{display:flex;font-size:9.5px;font-weight:500;color:var(--muted);margin-bottom:4px;letter-spacing:0.03em}
+.gantt{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
+.gantt th{font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:1.5px solid var(--ink);background:var(--surface-alt)}
+.gantt td{padding:9px 6px;vertical-align:middle;border-bottom:1px solid var(--line-soft)}
+.gantt tbody tr:hover{background:var(--surface-alt)}
+.proj-name{font-weight:600;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.proj-client{font-size:10px;color:var(--muted);margin-top:1px}
+
+.badge{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;padding:3px 8px;border-radius:2px;white-space:nowrap}
+.b-red{background:var(--red-tint);color:var(--red)}
+.b-green{background:var(--green-tint);color:var(--green)}
+.b-amber{background:var(--amber-tint);color:var(--amber)}
+.b-blue{background:var(--blue-tint);color:var(--blue)}
+
+.bar-track{position:relative;height:26px;background:var(--surface-alt);border-radius:3px;overflow:hidden;border:1px solid var(--line-soft)}
+.bp{position:absolute;top:4px;height:7px;background:#C7D2E0;border-radius:1px}
+.ba{position:absolute;top:15px;height:7px;border-radius:1px}
+.ba-red{background:var(--red)}
+.ba-green{background:var(--green)}
+.ba-amber{background:var(--amber)}
+.ba-purple{background:var(--purple)}
+.dm{position:absolute;top:0;bottom:0;width:2px;background:var(--copper);opacity:0.75}
+.tdy{position:absolute;top:0;bottom:0;width:2px;z-index:3;background-image:repeating-linear-gradient(to bottom,var(--ink) 0 3px,transparent 3px 6px)}
+.md{position:absolute;top:3px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--surface);z-index:2}
+.delay-tag{font-size:10.5px;font-weight:600;white-space:nowrap}
+
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.li{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--slate)}
+.lsq{width:9px;height:9px;border-radius:2px;flex-shrink:0;display:inline-block}
+
+/* charts */
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.chart-block{background:var(--surface-alt);border:1px solid var(--line-soft);border-radius:3px;padding:1.1rem 1.2rem}
+.chart-title{font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:0.85rem}
+
+/* remarks table */
+.rt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.rt th{font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);text-align:left;padding:7px 9px;background:var(--surface-alt);border-bottom:1.5px solid var(--ink)}
+.rt td{padding:10px 9px;vertical-align:top;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.55;word-wrap:break-word}
+.rt tr:last-child td{border-bottom:none}
+.rt tr:hover td{background:var(--surface-alt)}
+.dc{display:inline-block;margin:1px 3px 1px 0;font-size:9.5px;font-weight:500;padding:2px 7px;border-radius:2px;background:var(--surface-alt);border:1px solid var(--line);color:var(--slate)}
+.hc{font-size:10.5px;font-weight:600;color:var(--amber);background:var(--amber-tint);padding:3px 8px;border-radius:2px;display:inline-block;margin-top:2px}
+.ms{font-size:10.5px;line-height:1.9;color:var(--slate)}
+.note{font-size:11px;color:var(--slate)}
+
+/* footer */
+.ir-footer{padding:1rem 2rem;font-size:10px;color:var(--muted);display:flex;justify-content:space-between;background:var(--navy-deep);color:rgba(255,255,255,0.55)}
+
+@media (max-width:680px){
+  .ir-kpis{grid-template-columns:repeat(2,1fr)}
+  .chart-row{grid-template-columns:1fr}
+  .ir-section{padding:1.4rem 1.1rem}
+  .ir-masthead{padding:1.4rem 1.1rem}
+  .ir-footer{padding:0.9rem 1.1rem;flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div class="ir-report">
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Project Status Report — Infrability Solutions, 4 projects, June 2026</h1>
+
+<div class="ir-topbar"></div>
+
+<header class="ir-masthead">
+  <div class="ir-masthead-row">
+    <div class="ir-brand">
+      <div class="ir-mark">IS</div>
+      <div>
+        <div class="ir-co-name">Infrability Solutions</div>
+        <div class="ir-co-sub">Project Management Office</div>
+      </div>
+    </div>
+    <div class="ir-meta">
+      <span class="ir-conf">Confidential</span>
+      <div class="ir-date">16 June 2026</div>
+    </div>
+  </div>
+  <div class="ir-title">Project Status Report</div>
+  <div class="ir-subtitle">Portfolio overview · 4 active engagements · Reporting period: Jan – Jun 2026</div>
+</header>
+
+<div class="ir-kpis">
+  <div class="ir-kpi">
+    <div class="ir-kpi-label">Total Projects</div>
+    <div class="ir-kpi-value">4</div>
+    <div class="ir-kpi-sub">Jan – Jun 2026</div>
+  </div>
+  <div class="ir-kpi kpi-red">
+    <div class="ir-kpi-label">On Schedule</div>
+    <div class="ir-kpi-value" style="color:var(--red)">0 / 4</div>
+    <div class="ir-kpi-sub">All projects delayed</div>
+  </div>
+  <div class="ir-kpi kpi-green">
+    <div class="ir-kpi-label">Completed / Live</div>
+    <div class="ir-kpi-value" style="color:var(--green)">2</div>
+    <div class="ir-kpi-sub">Wahaj · Al-Bilad</div>
+  </div>
+  <div class="ir-kpi kpi-amber">
+    <div class="ir-kpi-label">Avg Delay</div>
+    <div class="ir-kpi-value" style="color:var(--amber)">~32 days</div>
+    <div class="ir-kpi-sub">Across portfolio</div>
+  </div>
+</div>
+
+<section class="ir-section">
+  <div class="ir-eyebrow">
+    <span class="ir-eyebrow-num">01</span>
+    <span class="ir-eyebrow-text">Portfolio Timeline — Planned vs. Actual</span>
+    <span class="ir-eyebrow-rule"></span>
+  </div>
+  <div style="padding-left:194px" class="ir-months">
+    <span style="width:37px">Jan</span><span style="width:34px">Feb</span><span style="width:37px">Mar</span><span style="width:33px">Apr</span><span style="width:37px">May</span><span style="width:33px">Jun</span>
+  </div>
+  <div style="overflow-x:auto">
+  <table class="gantt" aria-label="Gantt chart for 4 projects Jan–Jun 2026">
+    <thead>
+      <tr>
+        <th style="width:128px">Project</th>
+        <th style="width:62px">Status</th>
+        <th>Timeline</th>
+        <th style="width:68px">Overrun</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="proj-name">NMR</div><div class="proj-client">D365 · 6 stages</div></td>
+        <td><span class="badge b-red">Delayed</span></td>
+        <td>
+          <div class="bar-track" title="Planned: 18 Jan – 01 Jun | Actual: 18 Jan – ongoing | Today: 16 Jun 2026 — 15 days past deadline">
+            <div class="bp" style="left:1%;width:86%"></div>
+            <div class="ba ba-red" style="left:1%;width:99%"></div>
+            <div class="dm" style="left:87%"></div>
+            <div class="tdy" style="left:97%"></div>
+            <div class="md" style="left:1%;background:var(--blue)"></div>
+            <div class="md" style="left:15%;background:var(--amber)"></div>
+            <div class="md" style="left:60%;background:var(--amber)"></div>
+            <div class="md" style="left:73%;background:var(--red)"></div>
+            <div class="md" style="left:82%;background:var(--red)"></div>
+          </div>
+        </td>
+        <td><span class="delay-tag" style="color:var(--red)">15+ days</span></td>
+      </tr>
+      <tr>
+        <td><div class="proj-name">Wahaj</div><div class="proj-client">D365 · 5 stages</div></td>
+        <td><span class="badge b-green">Completed</span></td>
+        <td>
+          <div class="bar-track" title="Planned: 26 Jan – 26 Mar | Actual: 26 Jan – 14 May | Today: 16 Jun 2026 — well past completion">
+            <div class="bp" style="left:4%;width:33%"></div>
+            <div class="ba ba-green" style="left:4%;width:72%"></div>
+            <div class="dm" style="left:37%"></div>
+            <div class="tdy" style="left:94%"></div>
+            <div class="md" style="left:4%;background:var(--blue)"></div>
+            <div class="md" style="left:15%;background:var(--amber)"></div>
+            <div class="md" style="left:30%;background:var(--amber)"></div>
+            <div class="md" style="left:37%;background:var(--red)"></div>
+            <div class="md" style="left:76%;background:var(--green)"></div>
+          </div>
+        </td>
+        <td><span class="delay-tag" style="color:var(--red)">~49 days</span></td>
+      </tr>
+      <tr>
+        <td><div class="proj-name">Al-Bilad</div><div class="proj-client">D365 · 6 phases</div></td>
+        <td><span class="badge b-amber">Live + ZATCA</span></td>
+        <td>
+          <div class="bar-track" title="Planned: 01 Jan – 15 Feb | Actual: 01 Jan – 01 Mar + Hypercare 20 Apr–20 May | Today: 16 Jun 2026 — after hypercare close">
+            <div class="bp" style="left:0%;width:22%"></div>
+            <div class="ba ba-amber" style="left:0%;width:33%"></div>
+            <div class="dm" style="left:22%"></div>
+            <div class="ba ba-amber" style="left:57%;width:20%;opacity:0.45"></div>
+            <div class="tdy" style="left:90%"></div>
+            <div class="md" style="left:0%;background:var(--blue)"></div>
+            <div class="md" style="left:33%;background:var(--green)"></div>
+            <div class="md" style="left:57%;background:var(--blue)"></div>
+          </div>
+        </td>
+        <td><span class="delay-tag" style="color:var(--red)">~14 days</span><br><span class="delay-tag" style="color:var(--green)">+Hypercare</span></td>
+      </tr>
+      <tr>
+        <td><div class="proj-name">Jareed Hotel</div><div class="proj-client">D365 · 6 stages</div></td>
+        <td><span class="badge b-blue">Go-Live Tomorrow</span></td>
+        <td>
+          <div class="bar-track" title="Planned: 15 Feb – 30 Apr | Actual: 15 Feb – 17 Jun | Today: 16 Jun 2026 — 1 day before go-live">
+            <div class="bp" style="left:24%;width:37%"></div>
+            <div class="ba ba-purple" style="left:24%;width:76%"></div>
+            <div class="dm" style="left:61%"></div>
+            <div class="tdy" style="left:98%"></div>
+            <div class="md" style="left:24%;background:var(--blue)"></div>
+            <div class="md" style="left:37%;background:var(--amber)"></div>
+            <div class="md" style="left:50%;background:var(--amber)"></div>
+            <div class="md" style="left:61%;background:var(--red)"></div>
+            <div class="md" style="left:99%;background:var(--purple);width:7px;height:7px;top:2px"></div>
+          </div>
+        </td>
+        <td><span class="delay-tag" style="color:var(--red)">~48 days</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend-row">
+    <span class="li"><span class="lsq" style="background:#C7D2E0"></span>Planned window</span>
+    <span class="li"><span class="lsq" style="background:var(--red)"></span>Delayed / ongoing</span>
+    <span class="li"><span class="lsq" style="background:var(--green)"></span>Completed</span>
+    <span class="li"><span class="lsq" style="background:var(--amber)"></span>Live + post go-live</span>
+    <span class="li"><span class="lsq" style="background:var(--purple)"></span>Go-live tomorrow</span>
+    <span class="li"><span style="width:9px;height:9px;background:var(--copper);display:inline-block;border-radius:1px;opacity:0.75"></span>Planned deadline</span>
+    <span class="li"><span style="width:9px;height:9px;background-image:repeating-linear-gradient(to bottom,var(--ink) 0 2px,transparent 2px 4px);display:inline-block"></span>Today — 16 Jun 2026</span>
+    <span class="li"><span style="width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;margin:1.5px"></span>Milestone</span>
+  </div>
+  <div style="font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic">Each bar is scaled to its own start date, so the "Today" line sits at a different point per project — the gap between it and the planned deadline shows how far that project has slipped as of 16 Jun 2026.</div>
+</section>
+
+<section class="ir-section">
+  <div class="ir-eyebrow">
+    <span class="ir-eyebrow-num">02</span>
+    <span class="ir-eyebrow-text">Performance Analytics</span>
+    <span class="ir-eyebrow-rule"></span>
+  </div>
+  <div class="chart-row">
+    <div class="chart-block">
+      <div class="chart-title">Delay in days by project</div>
+      <div class="legend-row" style="margin-bottom:10px;margin-top:0">
+        <span class="li"><span class="lsq" style="background:#C7D2E0"></span>Planned days</span>
+        <span class="li"><span class="lsq" style="background:var(--red)"></span>Delay days</span>
+      </div>
+      <div style="position:relative;width:100%;height:190px">
+        <canvas id="delayChart" role="img" aria-label="Bar chart: NMR 135 planned 15 delay, Wahaj 59 planned 49 delay, Al-Bilad 46 planned 14 delay, Jareed 74 planned 48 delay">NMR: 135 planned, 15 delay. Wahaj: 59 planned, 49 delay. Al-Bilad: 46 planned, 14 delay. Jareed: 74 planned, 48 delay.</canvas>
+      </div>
+    </div>
+    <div class="chart-block">
+      <div class="chart-title">Delay root causes — frequency across portfolio</div>
+      <div style="position:relative;width:100%;height:220px">
+        <canvas id="causeChart" role="img" aria-label="Horizontal bar: client sign-off delays 4 projects, data provision 3 projects, resource availability 2 projects, technical setup 1 project">Client sign-off: 4. Data provision: 3. Resource availability: 2. Technical setup: 1.</canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ir-section">
+  <div class="ir-eyebrow">
+    <span class="ir-eyebrow-num">03</span>
+    <span class="ir-eyebrow-text">Project Remarks &amp; Milestone Log</span>
+    <span class="ir-eyebrow-rule"></span>
+  </div>
+  <div style="overflow-x:auto">
+  <table class="rt" aria-label="Project remarks">
+    <thead>
+      <tr>
+        <th style="width:82px">Project</th>
+        <th style="width:108px">Stage today</th>
+        <th style="width:185px">Key delays &amp; root causes</th>
+        <th style="width:158px">Milestone dates</th>
+        <th style="width:127px">Post go-live</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>NMR</strong></td>
+        <td><span class="badge b-red">UAT &amp; Training</span><br><span style="font-size:10px;color:var(--muted)">Stage 4–5 of 6</span></td>
+        <td>
+          <span class="dc">Azure subscription delay</span>
+          <span class="dc">COA confirmation pending</span>
+          <span class="dc">Client sign-off lag</span>
+          <div style="margin-top:6px" class="note">Azure environment not provisioned on time; Chart of Accounts still awaiting NMR sign-off, blocking UAT completion and training.</div>
+        </td>
+        <td class="ms">
+          Kick-off: 18 Jan 26<br>
+          Envisioning: 02 Feb 26<br>
+          Planning &amp; Design / FDD: 09 Feb 26<br>
+          Dev &amp; Customization: In progress<br>
+          Unit Testing &amp; SIT: 27 Apr 26<br>
+          UAT: 11 May 26<br>
+          Training: 18 May 26<br>
+          <strong style="color:var(--red)">Go-Live target: 01 Jun 26</strong>
+        </td>
+        <td class="note">Go-live pending. Blocked on Azure setup &amp; COA.</td>
+      </tr>
+      <tr>
+        <td><strong>Wahaj</strong></td>
+        <td><span class="badge b-green">Go-Live Done</span><br><span style="font-size:10px;color:var(--muted)">14 May 26</span></td>
+        <td>
+          <span class="dc">Data response delays</span>
+          <span class="dc">Resource unavailability</span>
+          <span class="dc">FDD sign-off delay</span>
+          <span class="dc">UAT sign-off delay</span>
+          <span class="dc">ZATCA OTP (client)</span>
+          <div style="margin-top:6px" class="note">Client-side delays across all phases. ZATCA OTP not received on time. Slipped ~49 days from planned 26 Mar to actual 14 May.</div>
+        </td>
+        <td class="ms">
+          Kick-off: 26 Jan 26<br>
+          Design: 09 Feb 26<br>
+          Realization (Config, Dev &amp; Migration): 02 Mar 26<br>
+          Testing: 09 Mar 26<br>
+          End User Training: 16 Mar 26<br>
+          <strong style="color:var(--red)">Planned Go-Live: 26 Mar 26</strong><br>
+          <strong style="color:var(--green)">Actual Go-Live: 14 May 26 ✓</strong>
+        </td>
+        <td class="note">Completed. No active post go-live support noted.</td>
+      </tr>
+      <tr>
+        <td><strong>Al-Bilad</strong></td>
+        <td><span class="badge b-amber">Live + ZATCA</span><br><span style="font-size:10px;color:var(--muted)">Hypercare ended 20 May</span></td>
+        <td>
+          <span class="dc">ZATCA data pending (client)</span>
+          <span class="dc">Hypercare extension agreed</span>
+          <div style="margin-top:6px" class="note">Went live 01 Mar 26. Hypercare (agreed with BSIT): 20 Apr – 20 May 26. ZATCA integration ongoing — data requested from client, response outstanding.</div>
+        </td>
+        <td class="ms">
+          Kick-off: 01 Jan 26<br>
+          Envisioning &amp; BA: 01–07 Jan 26<br>
+          System Config: 08–21 Jan 26<br>
+          UAT: 22–29 Jan 26<br>
+          Training: 30 Jan – 06 Feb 26<br>
+          Go-Live Prep: 07–14 Feb 26<br>
+          <strong style="color:var(--red)">Planned Go-Live: 15 Feb 26</strong><br>
+          <strong style="color:var(--green)">Actual Go-Live: 01 Mar 26 ✓</strong>
+        </td>
+        <td>
+          <div class="hc">Hypercare: 20 Apr – 20 May 26</div>
+          <div style="margin-top:6px" class="note">ZATCA integration in progress. Awaiting client data.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Jareed Hotel</strong></td>
+        <td><span class="badge b-blue">Go-Live Tomorrow</span><br><span style="font-size:10px;color:var(--muted)">17 Jun 26</span></td>
+        <td>
+          <span class="dc">UAT extended (multi-scenario)</span>
+          <span class="dc">UAT sign-off delay</span>
+          <span class="dc">FDD sign-off delay</span>
+          <div style="margin-top:6px" class="note">48-day slip from planned 30 Apr. UAT extended for multiple scenario testing; both FDD &amp; UAT sign-offs delayed by client. Go-live confirmed 17 Jun 26.</div>
+        </td>
+        <td class="ms">
+          Kick-off: 15 Feb 26<br>
+          Envisioning: 19 Feb 26<br>
+          Planning &amp; Design / FDD: 26 Feb 26<br>
+          Dev, Custom &amp; Integration: 02 Apr 26<br>
+          Unit Testing &amp; SIT: 09 Apr 26<br>
+          UAT: 16 Apr 26<br>
+          Training: 23 Apr 26<br>
+          <strong style="color:var(--red)">Planned Go-Live: 30 Apr 26</strong><br>
+          <strong style="color:var(--purple)">Actual: 17 Jun 26</strong>
+        </td>
+        <td class="note">Go-live tomorrow. Post go-live support to be confirmed.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer class="ir-footer">
+  <span>Infrability Solutions · PMO Report · Confidential</span>
+  <span>Generated: 16 June 2026</span>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const tc = '#4D5868';
+const gc = 'rgba(24,33,47,0.08)';
+
+new Chart(document.getElementById('delayChart'), {
+  type: 'bar',
+  data: {
+    labels: ['NMR', 'Wahaj', 'Al-Bilad', 'Jareed'],
+    datasets: [
+      { label: 'Planned days', data: [135, 59, 46, 74], backgroundColor: '#C7D2E0', borderRadius: 2, borderSkipped: false },
+      { label: 'Delay days', data: [15, 49, 14, 48], backgroundColor: '#B8392E', borderRadius: 2, borderSkipped: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y + ' days' } } },
+    scales: {
+      x: { ticks: { color: tc, font: { size: 11, family: 'Inter' } }, grid: { display: false }, border: { display: false } },
+      y: { ticks: { color: tc, font: { size: 10, family: 'Inter' }, callback: v => v + 'd' }, grid: { color: gc }, border: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('causeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Client sign-off delays', 'Data provision delays', 'Resource availability', 'Technical setup'],
+    datasets: [{ data: [4, 3, 2, 1], backgroundColor: ['#8F2A22','#B8392E','#D97D72','#F3D6D1'], borderRadius: 2, borderSkipped: false }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'Affected ' + c.parsed.x + ' of 4 projects' } } },
+    scales: {
+      x: { ticks: { color: tc, font: { size: 10, family: 'Inter' }, stepSize: 1, callback: v => v + ' projects' }, grid: { color: gc }, border: { display: false }, max: 4 },
+      y: { ticks: { color: tc, font: { size: 11, family: 'Inter' } }, grid: { display: false }, border: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
